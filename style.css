@@ -7,7 +7,7 @@ body {
 }
 /* cahaya latar, ini yang dibiaskan oleh kaca */
 .cahaya {
-  position: fixed; inset: -20%; z-index: -1; filter: blur(50px);
+  position: fixed; inset: -20%; z-index: -1; will-change: transform;
   background:
     radial-gradient(circle at 75% 25%, #10b98155, transparent 28%),
     radial-gradient(circle at 18% 60%, #04785766, transparent 25%),
@@ -124,3 +124,7 @@ svg[viewBox="0 0 24 24"] { width: 20px; height: 20px; fill: none; stroke: curren
 .bahasa select { background: transparent; color: inherit; border: 0; font: inherit; cursor: pointer; }
 .bahasa option { background: #06231a; }
 @media (max-width: 600px) { nav { gap: 16px !important; } .dukung { gap: 14px; } .dukung > span { font-size: 11px; max-width: 80px; } }
+
+/* latar diam dulu selagi kaca ditarik, biar tidak patah-patah */
+.ditarik .cahaya { animation-play-state: paused; }
+.ditarik .kaca { will-change: transform; }
