@@ -1,4 +1,3 @@
-// urutan terjemahan: [Inggris, Thailand, Malaysia]
 const KAMUS = {
   "Fitur": ["Features", "ฟีเจอร์", "Ciri"],
   "Harga": ["Pricing", "ราคา", "Harga"],
@@ -55,6 +54,16 @@ const KAMUS = {
   "Setelah dicek, owner memasukkan bot ke grup. Jadikan bot admin agar fitur moderasi bisa jalan.": ["After checking, the owner adds the bot. Make it admin for moderation.", "หลังตรวจสอบ เจ้าของจะเพิ่มบอต ตั้งเป็นแอดมินเพื่อใช้ฟีเจอร์ดูแลกลุ่ม", "Selepas semakan, pemilik masukkan bot. Jadikan admin untuk moderasi."],
   "Mulai pakai": ["Start using", "เริ่มใช้งาน", "Mula guna"],
   "Ketik .menu di grup untuk melihat daftar perintah.": ["Type .menu in the group to see commands.", "พิมพ์ .menu ในกลุ่มเพื่อดูคำสั่ง", "Taip .menu dalam kumpulan untuk senarai arahan."],
+  "© 2026 Moons ChatBot. Hak cipta dilindungi.": ["© 2026 Moons ChatBot. All rights reserved.", "© 2026 Moons ChatBot สงวนลิขสิทธิ์", "© 2026 Moons ChatBot. Hak cipta terpelihara."],
+  "Kebijakan Privasi": ["Privacy Policy", "นโยบายความเป็นส่วนตัว", "Dasar Privasi"],
+  "Ketentuan Layanan": ["Terms of Service", "ข้อกำหนดการให้บริการ", "Terma Perkhidmatan"],
+  "Hak Cipta": ["Copyright", "ลิขสิทธิ์", "Hak Cipta"],
+  "Dokumen legal": ["Legal documents", "เอกสารทางกฎหมาย", "Dokumen undang-undang"],
+  "Daftar isi": ["Contents", "สารบัญ", "Kandungan"],
+  "Terakhir diperbarui: 23 Desember 2026": ["Last updated: 23 December 2026", "อัปเดตล่าสุด: 23 ธันวาคม 2026", "Kemas kini terakhir: 23 Disember 2026"],
+  "Cara Moons ChatBot mengumpulkan, memakai, dan melindungi data pengguna.": ["How Moons ChatBot collects, uses, and protects user data.", "วิธีที่ Moons ChatBot เก็บ ใช้ และปกป้องข้อมูลผู้ใช้", "Cara Moons ChatBot mengumpul, menggunakan dan melindungi data pengguna."],
+  "Aturan yang berlaku untuk sewa bot dan akses premium.": ["Rules for bot rental and premium access.", "กฎสำหรับการเช่าบอตและพรีเมียม", "Peraturan untuk sewaan bot dan akses premium."],
+  "Kepemilikan atas situs, logo, dan layanan Moons ChatBot.": ["Ownership of the Moons ChatBot site, logo, and service.", "ความเป็นเจ้าของเว็บไซต์ โลโก้ และบริการ Moons ChatBot", "Pemilikan laman, logo dan perkhidmatan Moons ChatBot."],
   "Lihat harga": ["See pricing", "ดูราคา", "Lihat harga"],
 };
 const KODE = ["en", "th", "my"];
