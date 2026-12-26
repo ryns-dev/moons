@@ -1,5 +1,5 @@
 const CONFIG = {
-  nomorOwner: "",
+  nomorOwner: "6287830842264",
   nomorBot: "6289675438934",
 
   bot: {
