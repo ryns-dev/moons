@@ -7,20 +7,25 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const rupiah = n => "Rp " + n.toLocaleString("id-ID");
 const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// pembiasan kaca lewat filter SVG cuma jalan di Chrome/Edge
 if (window.chrome) document.documentElement.classList.add("bias");
 
 const linkWa = (nomor, pesan) => `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
 $$("[data-bot]").forEach(a => (a.href = linkWa(CONFIG.nomorBot, ".menu")));
 
-/* ---------- efek goyang kaca (pegas) ---------- */
+
+document.querySelector("#cair feTurbulence")?.setAttribute("numOctaves", "1");
+
+
 function jeli(el) {
   if (diam) return;
   let x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, awal = null, jalan = false;
 
   function gerak() {
-    vx = (vx + (tx - x) * 0.14) * 0.82;
-    vy = (vy + (ty - y) * 0.14) * 0.82;
+
+    const kuat = awal ? 0.4 : 0.14;
+    const redam = awal ? 0.55 : 0.82;
+    vx = (vx + (tx - x) * kuat) * redam;
+    vy = (vy + (ty - y) * kuat) * redam;
     x += vx;
     y += vy;
     const lar = Math.min(Math.abs(vx) / 140, 0.06);
@@ -32,7 +37,10 @@ function jeli(el) {
   }
   const mulai = () => { if (!jalan) { jalan = true; gerak(); } };
 
-  el.addEventListener("pointerdown", e => (awal = [e.clientX, e.clientY]));
+  el.addEventListener("pointerdown", e => {
+    awal = [e.clientX, e.clientY];
+    document.body.classList.add("ditarik");
+  });
   el.addEventListener("pointermove", e => {
     const r = el.getBoundingClientRect();
     el.style.setProperty("--mx", e.clientX - r.left + "px");
@@ -43,11 +51,10 @@ function jeli(el) {
     mulai();
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(n =>
-    el.addEventListener(n, () => { awal = null; tx = ty = 0; mulai(); })
+    el.addEventListener(n, () => { document.body.classList.remove("ditarik"); awal = null; tx = ty = 0; mulai(); })
   );
 }
 
-/* ---------- daftar harga ---------- */
 const daftar = $("#daftar");
 
 if (daftar) {
@@ -85,7 +92,6 @@ if (daftar) {
     tombol.href = linkWa(CONFIG.nomorOwner, decodeURIComponent(tombol.dataset.pesan));
   });
 
-  // tab dengan gelembung kaca yang bisa digeser
   $$(".tab").forEach(tab => {
     const tombol = $$("button", tab);
     const gel = $("i", tab);
@@ -130,7 +136,6 @@ if (daftar) {
 }
 
 
-// muncul pelan saat discroll
 const pantau = new IntersectionObserver(list => {
   list.forEach(e => {
     if (!e.isIntersecting) return;
