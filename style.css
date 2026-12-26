@@ -5,7 +5,6 @@ body {
   background: #02100b; color: var(--teks); overflow-x: hidden;
   font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
 }
-/* cahaya latar, ini yang dibiaskan oleh kaca */
 .cahaya {
   position: fixed; inset: -20%; z-index: -1; will-change: transform;
   background:
@@ -16,7 +15,6 @@ body {
 }
 @keyframes melayang { to { transform: translate(-8%, 6%) rotate(12deg); } }
 
-/* ---------- liquid glass ---------- */
 .kaca {
   position: relative; border-radius: 28px; touch-action: pan-y; user-select: none;
   background: linear-gradient(135deg, #ffffff1f, #ffffff05 45%, #ffffff12);
@@ -54,7 +52,6 @@ p, li span { color: var(--redup); max-width: 60ch; }
 }
 .biru { background: linear-gradient(180deg, #12a474, #046c4e); box-shadow: inset 0 1px 1px #fff8, 0 8px 28px #10b98155; }
 
-/* logo berjalan */
 .jalan { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .jalan div { display: flex; width: max-content; animation: jalan 28s linear infinite; }
 .jalan span { display: flex; align-items: center; gap: 10px; padding-right: 56px; font-size: 20px; font-weight: 600; }
@@ -125,6 +122,5 @@ svg[viewBox="0 0 24 24"] { width: 20px; height: 20px; fill: none; stroke: curren
 .bahasa option { background: #06231a; }
 @media (max-width: 600px) { nav { gap: 16px !important; } .dukung { gap: 14px; } .dukung > span { font-size: 11px; max-width: 80px; } }
 
-/* latar diam dulu selagi kaca ditarik, biar tidak patah-patah */
 .ditarik .cahaya { animation-play-state: paused; }
 .ditarik .kaca { will-change: transform; }
